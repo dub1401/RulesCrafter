@@ -17,6 +17,15 @@
 			YAML, PDF или Markdown для публикации или использования в CI.</p>
 	</description>
 	<releases>
+		<release version="0.5.0" date="2026-12-03" type="stable">
+			<url>https://github.com/dub1401/RulesCrafter/releases/tag/v0.5.0</url>
+			<description>
+				<p>✨ Added</p>
+				<ul>
+					<li>Styles support.</li>
+				</ul>
+			</description>
+		</release>
 		<release version="0.4.1" date="2026-11-27" type="stable">
 			<url>https://github.com/dub1401/RulesCrafter/releases/tag/v0.4.1</url>
 			<description>
@@ -27,7 +36,7 @@
 			</description>
 		</release>
 		<release version="0.4.0" date="2026-10-19" type="stable">
-			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/417068723</url>
+			<url>https://github.com/dub1401/RulesCrafter/releases/tag/v0.4.0</url>
 			<description>
 				<p>✨ Added</p>
 				<ul>
@@ -48,7 +57,7 @@
 			</description>
 		</release>
 		<release version="0.3.0" date="2026-10-07" type="stable">
-			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/405467932</url>
+			<url>https://github.com/dub1401/RulesCrafter/releases/tag/v0.3.0</url>
 			<description>
 				<p>✨ Added</p>
 				<ul>
@@ -63,7 +72,7 @@
 			</description>
 		</release>
 		<release version="0.2.2" date="2026-10-05" type="stable">
-			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/403733543</url>
+			<url>https://github.com/dub1401/RulesCrafter/releases/tag/v0.2.2</url>
 			<description>
 				<p>✨ Added</p>
 				<ul>
@@ -80,7 +89,7 @@
 			</description>
 		</release>
 		<release version="0.2.1" date="2026-10-05" type="stable">
-			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/403462191</url>
+			<url>https://github.com/dub1401/RulesCrafter/releases/tag/v0.2.1</url>
 			<description>
 				<p>✨ Added</p>
 				<ul>
@@ -97,7 +106,7 @@
 			</description>
 		</release>
 		<release version="0.2.0" date="2026-10-01" type="stable">
-			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/401089691</url>
+			<url>https://github.com/dub1401/RulesCrafter/releases/tag/v0.2.0</url>
 			<description>
 				<p>✨ Added</p>
 				<ul>
@@ -107,7 +116,7 @@
 			</description>
 		</release>
 		<release version="0.1.0" date="2026-10-01" type="stable">
-			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/401053988</url>
+			<url>https://github.com/dub1401/RulesCrafter/releases/tag/v0.1.0</url>
 			<description>
 				<p>First release.</p>
 			</description>

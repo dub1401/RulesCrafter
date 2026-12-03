@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "RulesCrafter"
-version = "0.4.1"
+version = "0.5.0"
 description = "Rules crafting system."
 readme = "README.md"
 requires-python = ">=3.13"
