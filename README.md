@@ -21,6 +21,6 @@ uv pip install git+https://github.com/dub1401/RulesCrafter
 ```Bash
 source .venv/bin/activate
 craft
-```
+``` a
 
 _Copyright © dub1401. 2026._

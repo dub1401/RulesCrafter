@@ -6,8 +6,7 @@ from rulescrafter.gui.main_window import MainWindow
 
 def main():
 	application = QApplication(sys.argv)
-
-	window = MainWindow()
+	window = MainWindow(application)
 	window.show()
 	application.exec()
 

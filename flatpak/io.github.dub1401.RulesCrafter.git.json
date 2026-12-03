@@ -1,0 +1,45 @@
+{
+	"app-id": "io.github.dub1401.RulesCrafter",
+	"runtime": "org.kde.Platform",
+	"runtime-version": "6.11",
+	"sdk": "org.kde.Sdk",
+	"base": "com.riverbankcomputing.PyQt.BaseApp",
+	"base-version": "6.11",
+	"cleanup-commands": [
+		"/app/cleanup-BaseApp.sh"
+	],
+	"build-options": {
+		"env": [
+			"BASEAPP_REMOVE_WEBENGINE=1"
+		]
+	},
+	"command": "craft",
+	"separate-locales": false,
+	"rename-icon": "icon",
+	"finish-args": [
+		"--socket=wayland",
+		"--socket=fallback-x11",
+		"--share=ipc"
+	],
+	"modules": [
+		"python3-modules.json",
+		{
+			"name": "rulescraft",
+			"buildsystem": "simple",
+			"build-commands": [
+				"pip install --verbose --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} --no-build-isolation .",
+				"install -Dm644 flatpak/icon.svg -t /app/share/icons/hicolor/scalable/apps",
+				"install -Dm644 flatpak/$FLATPAK_ID.metainfo.xml -t /app/share/metainfo",
+				"install -Dm644 flatpak/$FLATPAK_ID.desktop -t /app/share/applications"
+			],
+			"sources": [
+				{
+					"type": "git",
+					"url": "https://github.com/dub1401/RulesCrafter",
+					"tag": "v0.4.1",
+					"commit": "8c1be1d6eafd35623a3a8f4bbbede66fcf22c064"
+				}
+			]
+		}
+	]
+}

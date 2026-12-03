@@ -11,11 +11,22 @@
 	<project_license>GPL-3.0-only</project_license>
 	<update_contact>milosta.vlad@gmail.com</update_contact>
 	<description>
-		<p>Rulesets management system: create, validate and export as JSON, YAML, PDF and Markdown for publication or using with CI.</p>
-		<p xml:lang="ru">Система управления наборами правил: создай, проверь и сохрани как JSON, YAML, PDF или Markdown для публикации или использования в CI.</p>
+		<p>Rulesets management system: create, validate and export as JSON, YAML, PDF and Markdown
+			for publication or using with CI.</p>
+		<p xml:lang="ru">Система управления наборами правил: создай, проверь и сохрани как JSON,
+			YAML, PDF или Markdown для публикации или использования в CI.</p>
 	</description>
 	<releases>
-		<release version="0.4.0" date="2026-10-19T08:37:28+00:00" type="stable">
+		<release version="0.4.1" date="2026-11-27" type="stable">
+			<url>https://github.com/dub1401/RulesCrafter/releases/tag/v0.4.1</url>
+			<description>
+				<p>🐛 Fixed</p>
+				<ul>
+					<li>Crash on first rule creation.</li>
+				</ul>
+			</description>
+		</release>
+		<release version="0.4.0" date="2026-10-19" type="stable">
 			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/417068723</url>
 			<description>
 				<p>✨ Added</p>
@@ -36,7 +47,7 @@
 				</ul>
 			</description>
 		</release>
-		<release version="0.3.0" date="2026-10-07T06:54:54+00:00" type="stable">
+		<release version="0.3.0" date="2026-10-07" type="stable">
 			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/405467932</url>
 			<description>
 				<p>✨ Added</p>
@@ -51,7 +62,7 @@
 				</ul>
 			</description>
 		</release>
-		<release version="0.2.2" date="2026-10-05T13:18:14+00:00" type="stable">
+		<release version="0.2.2" date="2026-10-05" type="stable">
 			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/403733543</url>
 			<description>
 				<p>✨ Added</p>
@@ -68,7 +79,7 @@
 				</ul>
 			</description>
 		</release>
-		<release version="0.2.1" date="2026-10-05T07:25:25+00:00" type="stable">
+		<release version="0.2.1" date="2026-10-05" type="stable">
 			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/403462191</url>
 			<description>
 				<p>✨ Added</p>
@@ -85,7 +96,7 @@
 				</ul>
 			</description>
 		</release>
-		<release version="0.2.0" date="2026-10-01T15:12:20+00:00" type="stable">
+		<release version="0.2.0" date="2026-10-01" type="stable">
 			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/401089691</url>
 			<description>
 				<p>✨ Added</p>
@@ -95,7 +106,7 @@
 				</ul>
 			</description>
 		</release>
-		<release version="0.1.0" date="2026-10-01T14:33:52+00:00" type="stable">
+		<release version="0.1.0" date="2026-10-01" type="stable">
 			<url>https://api.github.com/repos/dub1401/RulesCrafter/releases/401053988</url>
 			<description>
 				<p>First release.</p>
@@ -112,9 +123,8 @@
 		<control>pointing</control>
 		<control>keyboard</control>
 	</recommends>
-	<content_rating type="oars-1.1"/>
+	<content_rating type="oars-1.1" />
 	<launchable type="desktop-id">io.github.dub1401.RulesCrafter.desktop</launchable>
-	<provides/>
 	<keywords>
 		<keyword>rules</keyword>
 		<keyword>editor</keyword>

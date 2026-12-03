@@ -1,6 +1,6 @@
 RUNTIME="org.kde.Sdk//6.11"
 
-flatpak install "$RUNTIME" --user
+flatpak install "$RUNTIME"
 
 flatpak_pip_generator \
 	--pyproject-file pyproject.toml \

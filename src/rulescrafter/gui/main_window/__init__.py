@@ -2,13 +2,16 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 from PyQt6.QtCore import QSize, Qt
-from PyQt6.QtGui import QAction
+from PyQt6.QtGui import QAction, QActionGroup
 from PyQt6.QtWidgets import (
+	QApplication,
 	QHBoxLayout,
 	QMainWindow,
 	QMenu,
 	QPushButton,
 	QStackedWidget,
+	QStyle,
+	QStyleFactory,
 	QVBoxLayout,
 	QWidget,
 )
@@ -30,6 +33,23 @@ if TYPE_CHECKING:
 
 class MainWindow(QMainWindow):
 	"""Main window."""
+
+	@property
+	def application(self) -> QApplication:
+		"""Application."""
+
+		return self.__application
+
+	@property
+	def current_style_name(self) -> str:
+		"""Current application style name."""
+
+		style: QStyle | None = self.__application.style()
+
+		if not style:
+			raise ValueError("Style is None, expected objecy.")
+
+		return style.objectName()
 
 	#==========================================================================================#
 	# >>>>> PROPERTIES <<<<< #
@@ -196,8 +216,28 @@ class MainWindow(QMainWindow):
 		self.__auto_numbering_action: QAction = QAction("Auto-numbering", self)
 		self.__auto_numbering_action.setCheckable(True)
 		self.__auto_numbering_action.setChecked(True)
-
 		menu.addAction(self.__auto_numbering_action)
+
+		style_menu = menu.addMenu("Style")
+		style_group = QActionGroup(self)
+		style_group.setExclusive(True)
+
+		available_styles: list[str] = QStyleFactory.keys()
+		current_style_name: str = self.current_style_name
+
+		for style_name in available_styles:
+			style_action = QAction(style_name, self)
+			style_action.setCheckable(True)
+
+			if style_name.lower() == current_style_name:
+				style_action.setChecked(True)
+
+			style_action.triggered.connect(
+				lambda _, name = style_name: self.application.setStyle(name),
+			)
+
+			style_group.addAction(style_action)
+			style_menu.addAction(style_action)
 
 	def __build_menu(self):
 		"""Build menu."""
@@ -284,10 +324,12 @@ class MainWindow(QMainWindow):
 	# >>>>> PUBLIC METHODS <<<<< #
 	#==========================================================================================#
 
-	def __init__(self):
+	def __init__(self, application: "QApplication"):
 		"""Main window."""
 
 		super().__init__()
+
+		self.__application: QApplication = application
 
 		self.__operator: RulesOperator | None = None
 		self.__window_title: str = "RulesCrafter"

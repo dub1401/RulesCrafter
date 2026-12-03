@@ -1,5 +1,6 @@
-# Python cache.
+flatpak/repo
 __pycache__
-# Work files.
+# Generated files.
 /*.json
 /*.pdf
+/*.md
