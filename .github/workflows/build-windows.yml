@@ -3,12 +3,6 @@ name: Build for Windows
 on:
   release:
     types: [published]
-  workflow_dispatch:
-    inputs:
-      version:
-        description: "Release tag."
-        required: true
-        type: string
 
 permissions:
   contents: write
