@@ -15,7 +15,7 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v7
       with:
-        ref: ${{ github.event.inputs.version || github.ref }}
+        ref: ${{ github.ref }}
 
     - name: Set up uv
       uses: astral-sh/setup-uv@v10.3.0
@@ -31,7 +31,7 @@ jobs:
     - name: Build with PyInstaller
       shell: pwsh
       env:
-        RAW_VERSION: ${{ github.event.release.tag_name || github.event.inputs.version }}
+        RAW_VERSION: ${{ github.event.inputs.version }}
         REPO_FULL_NAME: ${{ github.repository }}
       run: |
         $repoName = $env:REPO_FULL_NAME.Split("/")[1]
@@ -48,7 +48,7 @@ jobs:
     - name: Upload release asset
       uses: softprops/action-gh-release@v2
       with:
-        tag_name: ${{ github.event.release.tag_name || github.event.inputs.version }}
+        tag_name: ${{ github.event.inputs.version }}
         files: dist/*-windows-x86_64.exe
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

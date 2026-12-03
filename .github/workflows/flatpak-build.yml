@@ -18,22 +18,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.inputs.version || github.ref }}
+          ref: ${{ github.ref }}
 
       - name: Build Flatpak bundle
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          bundle: io.github.dub1401.RulesCrafter.flatpak
+          bundle: RulesCrafter.flatpak
           manifest-path: flatpak/io.github.dub1401.RulesCrafter.json
           app-id: io.github.dub1401.RulesCrafter
           run-tests: true
 
       - name: Rename bundle
         run: |
-          TAG="${{ github.event.inputs.version || github.ref_name }}"
-          mv io.github.dub1401.RulesCrafter.flatpak "io.github.dub1401.RulesCrafter-${TAG#v}.flatpak"
+          TAG="${{ github.ref_name }}"
+          mv RulesCrafter.flatpak "RulesCrafter-${TAG#v}-linux-x86_64.flatpak"
 
       - name: Upload Flatpak to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: io.github.dub1401.RulesCrafter-*.flatpak
+          files: RulesCrafter-*-linux-x86_64.flatpak
