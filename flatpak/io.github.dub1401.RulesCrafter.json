@@ -19,8 +19,7 @@
 	"finish-args": [
 		"--socket=wayland",
 		"--socket=fallback-x11",
-		"--share=ipc",
-		"--talk-name=org.freedesktop.portal.Desktop"
+		"--share=ipc"
 	],
 	"modules": [
 		"python3-modules.json",
